@@ -1,52 +1,26 @@
-name: Build and copy ro26 to gn-math-site (/games/roblox)
-
-on:
-  push:
-    branches: [main]
-  workflow_dispatch:
-
-concurrency:
-  group: copy-ro26-to-site
-  cancel-in-progress: true
-
-jobs:
-  build-and-copy:
-    runs-on: ubuntu-latest
-    if: ${{ vars.COPY_TO_REPO != '' }}
-    steps:
-      - name: Checkout ro26
-        uses: actions/checkout@v4
-        with:
-          path: source
-
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: '20'
-          cache: 'npm'
-          cache-dependency-path: source/package-lock.json
-
-      - name: Install dependencies and build for /games/roblox/
-        working-directory: source
-        run: |
-          npm ci
-          npm run build -- --base /games/roblox/
-
-      - name: Checkout target repository
-        uses: actions/checkout@v4
-        with:
-          repository: ${{ vars.COPY_TO_REPO }}
-          token: ${{ secrets.COPY_TO_TOKEN }}
-          path: target
-
       - name: Sync built site to games/roblox
         run: |
+          if [ -d "source/dist" ]; then
+            BUILD_DIR="source/dist"
+          elif [ -d "source/build" ]; then
+            BUILD_DIR="source/build"
+          elif [ -d "source/out" ]; then
+            BUILD_DIR="source/out"
+          elif [ -d "source/_site" ]; then
+            BUILD_DIR="source/_site"
+          else
+            echo "::error::Could not find build output folder! Folders in source/:"
+            ls -la source/
+            exit 1
+          fi
+
+          echo "Syncing from $BUILD_DIR..."
           mkdir -p target/games/roblox
-          rsync -av --delete source/dist/ target/games/roblox/
+          rsync -av --delete "$BUILD_DIR/" target/games/roblox/
 
           cd target
           git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git config user.email "41898282+github-actions[bot]@://github.com"
 
           git add games/roblox
           if git diff --staged --quiet; then
