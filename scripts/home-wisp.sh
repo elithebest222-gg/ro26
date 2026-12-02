@@ -42,13 +42,15 @@ command -v python3 >/dev/null 2>&1 || die "python3 is not installed. On Fedora: 
 command -v ssh     >/dev/null 2>&1 || die "ssh is not installed. On Fedora:  sudo dnf install openssh-clients"
 
 # How to open each relay, and how its public URL looks. All give an https URL on port 443.
-# These relays need no key or password; turning off password/keyboard auth means ssh fails fast
-# instead of sitting at a password prompt. Keepalives hold the tunnel open while you play.
-SSH_COMMON=(-o StrictHostKeyChecking=accept-new -o PasswordAuthentication=no -o KbdInteractiveAuthentication=no -o ServerAliveInterval=30 -o ServerAliveCountMax=3)
+# Common options: trust-on-first-use host key, and keepalives to hold the tunnel open while you play.
+SSH_COMMON=(-o StrictHostKeyChecking=accept-new -o ServerAliveInterval=30 -o ServerAliveCountMax=3)
+# localhost.run's keyless "nokey" user authenticates with "none", so turn password/keyboard auth off
+# there to be sure ssh never stops at a prompt. serveo and pinggy allow anonymous tunnels through
+# their own auth and must NOT have password auth disabled — pinggy's keyless mode relies on it.
 case "$PROVIDER" in
-	localhost.run) SSH_ARGS=("${SSH_COMMON[@]}" -R "80:localhost:$PORT" nokey@localhost.run); URL_RE='https://[a-z0-9.-]+\.lhr\.life' ;;
-	serveo)        SSH_ARGS=("${SSH_COMMON[@]}" -R "80:localhost:$PORT" serveo.net);          URL_RE='https://[a-z0-9-]+\.serveo\.net' ;;
-	pinggy)        SSH_ARGS=("${SSH_COMMON[@]}" -p 443 -R "0:localhost:$PORT" a.pinggy.io);    URL_RE='https://[a-z0-9.-]+\.pinggy\.link' ;;
+	localhost.run) SSH_ARGS=("${SSH_COMMON[@]}" -o PasswordAuthentication=no -o KbdInteractiveAuthentication=no -R "80:localhost:$PORT" nokey@localhost.run); URL_RE='https://[a-z0-9.-]+\.lhr\.life' ;;
+	serveo)        SSH_ARGS=("${SSH_COMMON[@]}" -R "80:localhost:$PORT" serveo.net);       URL_RE='https://[a-z0-9-]+\.serveo\.net' ;;
+	pinggy)        SSH_ARGS=("${SSH_COMMON[@]}" -p 443 -R "0:localhost:$PORT" a.pinggy.io); URL_RE='https://[a-z0-9.-]+\.pinggy\.link' ;;
 	*) die "Unknown PROVIDER '$PROVIDER'. Use localhost.run, serveo, or pinggy." ;;
 esac
 
