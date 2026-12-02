@@ -42,10 +42,13 @@ command -v python3 >/dev/null 2>&1 || die "python3 is not installed. On Fedora: 
 command -v ssh     >/dev/null 2>&1 || die "ssh is not installed. On Fedora:  sudo dnf install openssh-clients"
 
 # How to open each relay, and how its public URL looks. All give an https URL on port 443.
+# These relays need no key or password; turning off password/keyboard auth means ssh fails fast
+# instead of sitting at a password prompt. Keepalives hold the tunnel open while you play.
+SSH_COMMON=(-o StrictHostKeyChecking=accept-new -o PasswordAuthentication=no -o KbdInteractiveAuthentication=no -o ServerAliveInterval=30 -o ServerAliveCountMax=3)
 case "$PROVIDER" in
-	localhost.run) SSH_ARGS=(-o StrictHostKeyChecking=accept-new -R "80:localhost:$PORT" localhost.run); URL_RE='https://[a-z0-9-]+\.lhr\.life' ;;
-	serveo)        SSH_ARGS=(-o StrictHostKeyChecking=accept-new -R "80:localhost:$PORT" serveo.net);    URL_RE='https://[a-z0-9-]+\.serveo\.net' ;;
-	pinggy)        SSH_ARGS=(-p 443 -o StrictHostKeyChecking=accept-new -R "0:localhost:$PORT" a.pinggy.io); URL_RE='https://[a-z0-9.-]+\.pinggy\.link' ;;
+	localhost.run) SSH_ARGS=("${SSH_COMMON[@]}" -R "80:localhost:$PORT" nokey@localhost.run); URL_RE='https://[a-z0-9-]+\.lhr\.life' ;;
+	serveo)        SSH_ARGS=("${SSH_COMMON[@]}" -R "80:localhost:$PORT" serveo.net);          URL_RE='https://[a-z0-9-]+\.serveo\.net' ;;
+	pinggy)        SSH_ARGS=("${SSH_COMMON[@]}" -p 443 -R "0:localhost:$PORT" a.pinggy.io);    URL_RE='https://[a-z0-9.-]+\.pinggy\.link' ;;
 	*) die "Unknown PROVIDER '$PROVIDER'. Use localhost.run, serveo, or pinggy." ;;
 esac
 
