@@ -110,6 +110,53 @@ check it. The game is only as fast as the route through the Wisp server, and pac
 WebSocket (TCP), so a lossy link adds more lag than a direct connection would. The diagnostics
 under a failed join show which route each connection took.
 
+### If the Wisp server is blocked too (run one at home)
+
+A stricter network blocks Roblox **and** public Wisp servers **and** tunnel services (Cloudflare,
+ngrok…). Then the Wisp server has to run somewhere Roblox still works — a computer at home — and be
+reachable from the blocked network on a host its filter allows.
+
+`scripts/home-wisp.sh` sets that up on a Linux machine at home (Fedora and most distros), with no
+root, no account, no router changes and no Cloudflare. It installs a Wisp server in its own Python
+venv and starts it on localhost, opens a free **SSH reverse tunnel** so that server is reachable at
+a public `https` URL, prints a `wss://…/` URL, and keeps the machine (laptop) awake while it runs.
+
+Run it at home and leave it running (and the laptop awake and plugged in) while you play:
+
+```bash
+./scripts/home-wisp.sh
+```
+
+Paste the `wss://…/` URL it prints into webblox → **Settings → Wisp server** on the blocked network.
+The URL changes when you restart the script, so re-paste it if you do. Because traffic goes home →
+your home internet → Roblox, this also fixes sign-in: Roblox sees your home connection, not a
+datacenter.
+
+While it runs, that URL relays traffic through your home connection for anyone who has it, so keep
+it to yourself and press Ctrl+C to stop the script when you're done.
+
+**If that relay's domain is blocked too**, try another:
+
+```bash
+PROVIDER=serveo ./scripts/home-wisp.sh
+```
+
+```bash
+PROVIDER=pinggy ./scripts/home-wisp.sh
+```
+
+None is guaranteed — a strict filter may block them all, because they are shared, known domains. The
+surest way past a strict filter is a host **you** name, which it has no reason to block:
+
+- **Your own hostname through the home server.** If you can forward a port on your home router, run
+  the Wisp server behind an HTTPS reverse proxy (for example [Caddy](https://caddyserver.com), which
+  gets a free certificate automatically) on a free dynamic-DNS hostname (for example
+  [DuckDNS](https://www.duckdns.org)), forward port 443 to the laptop, and connect to
+  `wss://yourname.duckdns.org/`. The filter sees only your own hostname on normal HTTPS. This needs
+  access to your router.
+- Or sidestep the whole thing with **mobile data** (a phone hotspot) on the blocked device, where
+  Roblox usually isn't blocked at all.
+
 ## How it works
 
 ```
