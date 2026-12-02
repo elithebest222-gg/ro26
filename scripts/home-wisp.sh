@@ -46,7 +46,7 @@ command -v ssh     >/dev/null 2>&1 || die "ssh is not installed. On Fedora:  sud
 # instead of sitting at a password prompt. Keepalives hold the tunnel open while you play.
 SSH_COMMON=(-o StrictHostKeyChecking=accept-new -o PasswordAuthentication=no -o KbdInteractiveAuthentication=no -o ServerAliveInterval=30 -o ServerAliveCountMax=3)
 case "$PROVIDER" in
-	localhost.run) SSH_ARGS=("${SSH_COMMON[@]}" -R "80:localhost:$PORT" nokey@localhost.run); URL_RE='https://[a-z0-9-]+\.lhr\.life' ;;
+	localhost.run) SSH_ARGS=("${SSH_COMMON[@]}" -R "80:localhost:$PORT" nokey@localhost.run); URL_RE='https://[a-z0-9.-]+\.lhr\.life' ;;
 	serveo)        SSH_ARGS=("${SSH_COMMON[@]}" -R "80:localhost:$PORT" serveo.net);          URL_RE='https://[a-z0-9-]+\.serveo\.net' ;;
 	pinggy)        SSH_ARGS=("${SSH_COMMON[@]}" -p 443 -R "0:localhost:$PORT" a.pinggy.io);    URL_RE='https://[a-z0-9.-]+\.pinggy\.link' ;;
 	*) die "Unknown PROVIDER '$PROVIDER'. Use localhost.run, serveo, or pinggy." ;;
@@ -101,8 +101,9 @@ cat <<BANNER
   while you play. Press Ctrl+C here to stop.
 
   The URL changes each time you restart this script, so
-  re-paste it if you restart. If this domain is blocked on
-  your other network, stop and run it with another relay:
+  re-paste it if you restart. If this URL is blocked on your
+  other network, or the relay is slow (localhost.run's free
+  tier throttles under load), stop and try another relay:
       PROVIDER=serveo ./scripts/home-wisp.sh
 ============================================================
 
