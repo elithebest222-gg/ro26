@@ -50,7 +50,7 @@ SSH_COMMON=(-o StrictHostKeyChecking=accept-new -o ServerAliveInterval=30 -o Ser
 case "$PROVIDER" in
 	localhost.run) SSH_ARGS=("${SSH_COMMON[@]}" -o PasswordAuthentication=no -o KbdInteractiveAuthentication=no -R "80:localhost:$PORT" nokey@localhost.run); URL_RE='https://[a-z0-9.-]+\.lhr\.life' ;;
 	serveo)        SSH_ARGS=("${SSH_COMMON[@]}" -R "80:localhost:$PORT" serveo.net);       URL_RE='https://[a-z0-9-]+\.serveo\.net' ;;
-	pinggy)        SSH_ARGS=("${SSH_COMMON[@]}" -p 443 -R "0:localhost:$PORT" a.pinggy.io); URL_RE='https://[a-z0-9.-]+\.pinggy\.link' ;;
+	pinggy)        SSH_ARGS=("${SSH_COMMON[@]}" -p 443 -R "0:localhost:$PORT" a.pinggy.io); URL_RE='https://[a-z0-9.-]+\.pinggy(-free)?\.link' ;;
 	*) die "Unknown PROVIDER '$PROVIDER'. Use localhost.run, serveo, or pinggy." ;;
 esac
 
