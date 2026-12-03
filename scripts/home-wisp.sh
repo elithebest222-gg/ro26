@@ -57,7 +57,14 @@ esac
 # ---- 1. the Wisp server (wisp-python), in its own venv so it never touches system Python --------
 if [ ! -x "$VENV_DIR/bin/python" ]; then
 	say "Setting up the Wisp server (one time)…"
-	python3 -m venv "$VENV_DIR" || die "Could not create a Python venv. On Fedora:  sudo dnf install python3"
+	# wisp-python 0.11 crashes on Python 3.14, so build the venv with 3.13/3.12/3.11 when available.
+	PYBIN=""
+	for c in python3.13 python3.12 python3.11 python3; do
+		command -v "$c" >/dev/null 2>&1 || continue
+		if "$c" -c 'import sys; sys.exit(0 if sys.version_info[:2] < (3, 14) else 1)' 2>/dev/null; then PYBIN="$c"; break; fi
+	done
+	[ -n "$PYBIN" ] || die "Need Python 3.11–3.13 (wisp-python doesn't support 3.14 yet). On Fedora:  sudo dnf install python3.13"
+	"$PYBIN" -m venv "$VENV_DIR" || die "Could not create a Python venv. On Fedora:  sudo dnf install python3.13"
 	"$VENV_DIR/bin/pip" install --quiet --upgrade pip
 	"$VENV_DIR/bin/pip" install --quiet wisp-python
 fi
