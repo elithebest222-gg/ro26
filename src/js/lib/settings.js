@@ -6,7 +6,7 @@ const KEY = "webblox:settings";
 // A public Wisp server so the site works out of the box. Traffic to Roblox is TLS
 // end-to-end (epoxy terminates TLS in the browser), so the Wisp server only relays
 // encrypted bytes. Anyone can point this at their own server in Settings.
-export const DEFAULT_WISP = "wss://wisp.mercurywork.shop/";
+export const DEFAULT_WISP = "wss://gn-math2.woodvilleweather.com/wisp/";
 
 const DEFAULTS = Object.freeze({
 	wispUrl: DEFAULT_WISP,
