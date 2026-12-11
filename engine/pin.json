@@ -1,25 +1,25 @@
 {
 	"binaryType": "WebClientApp",
-	"version": "0.750.11.7502041",
-	"clientVersionUpload": "version-a18da18acb61485c",
-	"cdnBase": "https://setup.rbxcdn.com/webclient/version-a18da18acb61485c-RobloxWebClient/",
-	"pinnedAt": "2026-12-09T21:39:42.014Z",
+	"version": "0.750.11.7502045",
+	"clientVersionUpload": "version-1731910c86384bae",
+	"cdnBase": "https://setup.rbxcdn.com/webclient/version-1731910c86384bae-RobloxWebClient/",
+	"pinnedAt": "2026-12-11T23:54:15.533Z",
 	"core": {
 		"WasmPlayer.js": {
-			"size": 45403,
-			"sha256": "4bcd9528dcda1ae1026e057c90fe88ce67897d478dfd7054b41adbca385e82ae"
+			"size": 45500,
+			"sha256": "1e9b55699f0dd5bd94d7884d19f069770844f9cbfe34efa63f4a555e759840f1"
 		},
 		"WebClient.js": {
-			"size": 180730,
-			"sha256": "c4f2a69e2e8e2d981d4c1cac50ada61b398ba839b0dfe99b1aedb567136f42f2"
+			"size": 180732,
+			"sha256": "7fcb8df668a94efad2c9d672e5b1e71a1af49a3c7cb5e42534346467532d76e3"
 		},
 		"WebClient.wasm": {
-			"size": 103902972,
-			"sha256": "9afa079fbbcef8f08321dcb2de11e04f7a81583026beeaf694fe2199a09b5d2b"
+			"size": 103909393,
+			"sha256": "ae8b91053c7cf1e1a9a2754cf8a4424cf4b9463fa47ae8b0b5f791e64da411bd"
 		},
 		"WebClient.fsindex.txt": {
 			"size": 56351,
-			"sha256": "a31dffecb97e93be30c70479c79351b4aff258b4d7db164e9a9499572bd59414"
+			"sha256": "0f6ed38a6e96b9321dbe739de40c0902e665a2f89e5b26d880aa35f9dd0eb501"
 		},
 		"audio-processor-fast.js": {
 			"size": 2038,
@@ -28,13 +28,13 @@
 	},
 	"content": {
 		"files": 2916,
-		"bytes": 143059747
+		"bytes": 143060059
 	},
 	"flags": {
 		"WebClientApp": "flags/WebClientApp.json",
-		"WindowsWebClientApp": "flags/WebClientApp.json",
-		"MacWebClientApp": "flags/WebClientApp.json",
-		"AndroidWebClientApp": "flags/WebClientApp.json",
-		"iOSWebClientApp": "flags/WebClientApp.json"
+		"WindowsWebClientApp": "flags/WindowsWebClientApp.json",
+		"MacWebClientApp": "flags/WindowsWebClientApp.json",
+		"AndroidWebClientApp": "flags/AndroidWebClientApp.json",
+		"iOSWebClientApp": "flags/AndroidWebClientApp.json"
 	}
 }
