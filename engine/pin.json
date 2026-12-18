@@ -1,25 +1,25 @@
 {
 	"binaryType": "WebClientApp",
-	"version": "0.750.11.7502045",
-	"clientVersionUpload": "version-1731910c86384bae",
-	"cdnBase": "https://setup.rbxcdn.com/webclient/version-1731910c86384bae-RobloxWebClient/",
-	"pinnedAt": "2026-12-11T23:54:15.533Z",
+	"version": "0.751.11.7511593",
+	"clientVersionUpload": "version-d9ee426f8fd444d9",
+	"cdnBase": "https://setup.rbxcdn.com/webclient/version-d9ee426f8fd444d9-RobloxWebClient/",
+	"pinnedAt": "2026-12-18T13:18:59.239Z",
 	"core": {
 		"WasmPlayer.js": {
-			"size": 45500,
-			"sha256": "1e9b55699f0dd5bd94d7884d19f069770844f9cbfe34efa63f4a555e759840f1"
+			"size": 48907,
+			"sha256": "450c933b7dbf875027b98f01ec6403d102bbffb5dd42df813706af1030ac2bbc"
 		},
 		"WebClient.js": {
-			"size": 180732,
-			"sha256": "7fcb8df668a94efad2c9d672e5b1e71a1af49a3c7cb5e42534346467532d76e3"
+			"size": 192237,
+			"sha256": "dffefc28e2ea3254293efdf0173b0076f53db51c7f8600a8e42cb6487d893b46"
 		},
 		"WebClient.wasm": {
-			"size": 103909393,
-			"sha256": "ae8b91053c7cf1e1a9a2754cf8a4424cf4b9463fa47ae8b0b5f791e64da411bd"
+			"size": 108802010,
+			"sha256": "aec7615aaa17c3ee6e41b0f861c245ddf8d976e7bc46bd6be9d275248762f74b"
 		},
 		"WebClient.fsindex.txt": {
 			"size": 56351,
-			"sha256": "0f6ed38a6e96b9321dbe739de40c0902e665a2f89e5b26d880aa35f9dd0eb501"
+			"sha256": "e4af31b60ecd0ba770473a0ee3345cbb5690cf1c29ce346d30140679a29b6466"
 		},
 		"audio-processor-fast.js": {
 			"size": 2038,
@@ -28,7 +28,7 @@
 	},
 	"content": {
 		"files": 2916,
-		"bytes": 143060059
+		"bytes": 136064411
 	},
 	"flags": {
 		"WebClientApp": "flags/WebClientApp.json",
